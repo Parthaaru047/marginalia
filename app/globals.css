@@ -1,0 +1,423 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f5f7fd;
+    --foreground: 233 45% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 233 45% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 233 45% 10%;
+    --primary: 228 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 30% 94%;
+    --secondary-foreground: 233 35% 18%;
+    --muted: 228 28% 95%;
+    --muted-foreground: 229 14% 42%;
+    --accent: 228 30% 94%;
+    --accent-foreground: 233 35% 18%;
+    --success: 158 76% 42%;
+    --destructive: 0 74% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 229 24% 88%;
+    --input: 229 24% 80%;
+    --ring: 228 100% 62%;
+    --radius: 0.75rem;
+    --glow: 228 100% 66%;
+  }
+
+  .dark {
+    --background: #080c20;
+    --foreground: 228 50% 96%;
+    --card: 232 44% 11%;
+    --card-foreground: 228 50% 96%;
+    --popover: 232 44% 11%;
+    --popover-foreground: 228 50% 96%;
+    --primary: 229 100% 68%;
+    --primary-foreground: 233 45% 8%;
+    --secondary: 233 32% 17%;
+    --secondary-foreground: 228 35% 92%;
+    --muted: 233 30% 15%;
+    --muted-foreground: 228 16% 68%;
+    --accent: 233 32% 17%;
+    --accent-foreground: 228 35% 92%;
+    --success: 158 76% 56%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 233 26% 21%;
+    --input: 233 26% 28%;
+    --ring: 229 100% 68%;
+    --glow: 229 100% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'ss01' on, 'cv05' on;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgba(79, 107, 255, 0.28);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+  }
+  .font-reading {
+    font-family: var(--font-newsreader), Georgia, serif;
+  }
+
+  /* Gradient text for display headings */
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--glow)) 55%,
+      #4fd1b8 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-primary {
+    background: linear-gradient(100deg, #4f6bff 0%, #38bdf8 60%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Ambient page washes — quiet, layered light, not loud banners */
+  .bg-wash {
+    position: relative;
+    isolation: isolate;
+  }
+  .bg-wash::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        42rem 26rem at 12% -6%,
+        rgba(79, 107, 255, 0.14),
+        transparent 65%
+      ),
+      radial-gradient(
+        36rem 24rem at 88% 4%,
+        rgba(56, 189, 248, 0.1),
+        transparent 65%
+      ),
+      radial-gradient(
+        40rem 28rem at 50% 110%,
+        rgba(110, 231, 183, 0.09),
+        transparent 65%
+      );
+    pointer-events: none;
+  }
+  .dark .bg-wash::before {
+    background:
+      radial-gradient(
+        42rem 26rem at 12% -6%,
+        rgba(79, 107, 255, 0.22),
+        transparent 65%
+      ),
+      radial-gradient(
+        36rem 24rem at 88% 4%,
+        rgba(56, 189, 248, 0.12),
+        transparent 65%
+      ),
+      radial-gradient(
+        40rem 28rem at 50% 110%,
+        rgba(110, 231, 183, 0.08),
+        transparent 65%
+      );
+  }
+
+  /* Glass surface for cards that sit on washes */
+  .glass {
+    background: color-mix(in srgb, hsl(var(--card)) 72%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Liquid-glass surface — more pronounced frost with inner highlight */
+  .glass-liquid {
+    background: color-mix(in srgb, hsl(var(--card)) 60%, transparent);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, #ffffff 18%, transparent),
+      0 8px 32px -12px rgba(14, 19, 48, 0.18);
+    border: 1px solid color-mix(in srgb, hsl(var(--border)) 50%, transparent);
+  }
+  .dark .glass-liquid {
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 8px 32px -12px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Frosted card — semi-transparent with blur, for stacking on washes */
+  .glass-card {
+    background: color-mix(in srgb, hsl(var(--card)) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(1.25);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    border: 1px solid color-mix(in srgb, hsl(var(--border)) 60%, transparent);
+    box-shadow: 0 4px 24px -10px rgba(14, 19, 48, 0.12);
+  }
+  .dark .glass-card {
+    box-shadow: 0 4px 24px -10px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Gradient border: wrap content, inner card keeps solid bg */
+  .border-gradient {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(
+          120deg,
+          rgba(79, 107, 255, 0.55),
+          rgba(56, 189, 248, 0.35) 50%,
+          rgba(110, 231, 183, 0.35)
+        )
+        border-box;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(120deg, #4f6bff 0%, #3f7bff 55%, #2fb98f 130%);
+    color: #fff;
+    transition:
+      box-shadow 0.25s ease,
+      transform 0.15s ease,
+      filter 0.25s ease;
+  }
+  .btn-gradient:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      0 8px 28px -8px rgba(79, 107, 255, 0.55),
+      0 2px 10px -2px rgba(47, 185, 143, 0.35);
+  }
+  .btn-gradient:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  /* Soft mint progress/progression bar */
+  .bar-gradient {
+    background: linear-gradient(90deg, #4f6bff 0%, #38bdf8 55%, #6ee7b7 100%);
+  }
+
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px rgba(79, 107, 255, 0.35),
+      0 12px 40px -12px rgba(79, 107, 255, 0.35);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -16px rgba(14, 19, 48, 0.35);
+    border-color: hsl(var(--ring) / 0.45);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .prose-notes {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-size: 1.075rem;
+    line-height: 1.78;
+    max-width: 72ch;
+    color: hsl(var(--foreground));
+  }
+  .prose-notes h1,
+  .prose-notes h2,
+  .prose-notes h3,
+  .prose-notes h4 {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    line-height: 1.2;
+    margin-top: 1.75em;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.015em;
+  }
+  .prose-notes h2 {
+    font-size: 1.3rem;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid hsl(var(--border) / 0.7);
+  }
+  .prose-notes h3 {
+    font-size: 1.1rem;
+  }
+  .prose-notes h1 {
+    font-size: 1.65rem;
+  }
+  .prose-notes p {
+    margin: 0.85em 0;
+  }
+  .prose-notes ul,
+  .prose-notes ol {
+    margin: 0.85em 0;
+    padding-left: 1.4em;
+  }
+  .prose-notes ul {
+    list-style: disc;
+  }
+  .prose-notes ol {
+    list-style: decimal;
+  }
+  .prose-notes li {
+    margin: 0.3em 0;
+  }
+  .prose-notes li::marker {
+    color: hsl(var(--glow));
+  }
+  .prose-notes strong {
+    font-weight: 600;
+    color: hsl(var(--glow) / 0.95);
+  }
+  .dark .prose-notes strong {
+    color: #9db1ff;
+  }
+  .prose-notes blockquote {
+    border-left: 3px solid hsl(var(--glow));
+    padding-left: 1em;
+    margin: 1.1em 0;
+    font-style: italic;
+    color: hsl(var(--muted-foreground));
+  }
+  .prose-notes code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.86em;
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    padding: 0.1em 0.4em;
+  }
+  .prose-notes pre {
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    border-radius: 10px;
+    padding: 1em 1.2em;
+    overflow-x: auto;
+    margin: 1.1em 0;
+  }
+  .prose-notes pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85em;
+  }
+  .prose-notes table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.1em 0;
+    font-size: 0.95em;
+  }
+  .prose-notes th,
+  .prose-notes td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.5em 0.75em;
+    text-align: left;
+  }
+  .prose-notes th {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: hsl(var(--muted));
+  }
+  .prose-notes hr {
+    border: none;
+    border-top: 1px solid hsl(var(--border));
+    margin: 1.8em 0;
+  }
+  .prose-notes a {
+    color: hsl(var(--glow));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* KaTeX math rendering */
+  .prose-notes .katex {
+    font-size: 1.05em;
+  }
+  .prose-notes .katex-display {
+    margin: 1.2em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5em 0;
+  }
+  .dark .prose-notes .katex {
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Print: turn a note into a clean PDF page */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0e1330 !important;
+  }
+  .prose-notes {
+    max-width: none;
+    font-size: 11.5pt;
+  }
+  .prose-notes h2,
+  .prose-notes h3 {
+    break-after: avoid;
+  }
+  .prose-notes pre,
+  .prose-notes table,
+  .prose-notes blockquote {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 18mm 16mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
