@@ -6,8 +6,8 @@ export const runtime = 'nodejs';
 
 // Live Razorpay key id/secret are read from env. Only the key id is
 // public; the secret stays server-side. Razorpay is wired for India.
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_U3yDlgMMxyXnni';
-const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'o269ImNqmGLuFyXVFEj0hB9M';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || '';
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
 const PRO_PRICE_INR = 19900; // ₹199.00
 
 function verifySignature(orderId: string, paymentId: string, signature: string) {
