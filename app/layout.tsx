@@ -1,19 +1,30 @@
 import 'katex/dist/katex.min.css';
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, Bricolage_Grotesque, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/components/auth-provider';
 import { Toaster } from '@/components/ui/sonner';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
+  display: 'swap',
+  variable: '--font-inter',
+});
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque-latin.woff2',
+  weight: '200 800',
+  display: 'swap',
   variable: '--font-bricolage',
 });
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
+const newsreader = localFont({
+  src: [
+    { path: './fonts/newsreader-latin.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/newsreader-latin-italic.woff2', weight: '200 800', style: 'italic' },
+  ],
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
   variable: '--font-newsreader',
 });
 
