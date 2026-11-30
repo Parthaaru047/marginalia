@@ -1,6 +1,7 @@
 'use client';
 
 import { markdownToDocxBlob } from './export-docx';
+import { cleanMarkdown, demoteHeadings } from './clean-markdown';
 
 function slugify(text: string): string {
   return text
@@ -58,7 +59,7 @@ export function combineNotes(
       currentUnit = n.unitName;
       parts.push(`\n## ${currentUnit}\n`);
     }
-    parts.push(`\n### ${n.title}\n\n${n.content}\n\n---\n`);
+    parts.push(`\n### ${n.title}\n\n${demoteHeadings(cleanMarkdown(n.content), 2)}\n`);
   }
   return {
     markdown: parts.join(''),
