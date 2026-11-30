@@ -6,8 +6,8 @@ export const runtime = 'nodejs';
 
 // Live Razorpay key id/secret are read from env. Only the key id is
 // public; the secret stays server-side. Razorpay is wired for India.
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_U649lZ6JfW8WIA';
-const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'BVzzn3262o8OCZN06bzz3xDa';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || '';
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
 const PRO_PRICE_INR = 19900; // ₹199.00
 
 function verifySignature(orderId: string, paymentId: string, signature: string) {
@@ -83,7 +83,11 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    const { error: rpcError } = await supabase.rpc('rpc_activate_pro', {
+    const admin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+    const { error: rpcError } = await admin.rpc('rpc_activate_pro', {
       p_user_id: user.id,
       p_order_id: orderId,
     });
