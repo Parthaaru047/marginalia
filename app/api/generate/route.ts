@@ -389,7 +389,11 @@ export async function POST(req: NextRequest) {
   }
 
   if (body.mode === 'note') {
-    const { data: allowed, error: quotaError } = await supabase.rpc(
+    const admin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+    const { data: allowed, error: quotaError } = await admin.rpc(
       'rpc_consume_note_quota',
       { p_user_id: user.id }
     );
