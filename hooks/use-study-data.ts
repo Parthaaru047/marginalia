@@ -30,7 +30,9 @@ export function useStudyData() {
       supabase.from('subjects').select('*').order('position'),
       supabase.from('units').select('*').order('position'),
       supabase.from('topics').select('*').order('position'),
-      supabase.from('notes').select('*').order('created_at', { ascending: false }),
+      supabase
+        .from('notes')
+        .select('*, topic:topics(position)'),
     ]);
     const firstError =
       subjectsRes.error ?? unitsRes.error ?? topicsRes.error ?? notesRes.error;
@@ -39,11 +41,17 @@ export function useStudyData() {
       setLoading(false);
       return;
     }
+    const notes = ((notesRes.data ?? []) as (Note & {
+      topic: { position: number } | null;
+    })[]).map(({ topic, ...note }) => ({
+      ...note,
+      topic_position: topic?.position ?? Number.MAX_SAFE_INTEGER,
+    }));
     setData({
       subjects: (subjectsRes.data ?? []) as Subject[],
       units: (unitsRes.data ?? []) as Unit[],
       topics: (topicsRes.data ?? []) as Topic[],
-      notes: (notesRes.data ?? []) as Note[],
+      notes,
     });
     setError(null);
     setLoading(false);

@@ -50,6 +50,7 @@ export interface Note {
   content: string;
   depth: 'brief' | 'standard' | 'detailed';
   tone: 'simple' | 'exam';
+  topic_position: number;
   created_at: string;
   updated_at: string;
 }

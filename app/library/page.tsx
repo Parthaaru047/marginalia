@@ -50,6 +50,11 @@ function LibraryInner() {
       if (!byUnit.has(note.unit_name)) byUnit.set(note.unit_name, []);
       byUnit.get(note.unit_name)!.push(note);
     }
+    bySubject.forEach((byUnit) => {
+      byUnit.forEach((unitNotes, unitName) => {
+        byUnit.set(unitName, [...unitNotes].sort((a, b) => a.topic_position - b.topic_position));
+      });
+    });
     return bySubject;
   }, [notes, query]);
 
