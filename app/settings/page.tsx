@@ -167,7 +167,7 @@ function SettingsInner() {
               Save profile
             </Button>
             {profileSaved && (
-              <span className="flex items-center gap-1 text-sm text-[#2f9c72]">
+              <span className="flex items-center gap-1 text-sm text-[hsl(var(--success))]">
                 <Check className="h-4 w-4" /> Saved
               </span>
             )}
@@ -199,7 +199,7 @@ function SettingsInner() {
         </p>
         <div className="mt-4 space-y-2 rounded-lg border bg-background/50 p-4">
           <p className="flex items-start gap-2 text-sm">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd8b6]" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--success))]" />
             <span>
               The key is stored <strong>only in this browser</strong> (local
               storage). It is sent with each note request to our server and
@@ -211,7 +211,7 @@ function SettingsInner() {
 
         {hasKey ? (
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="flex items-center gap-2 rounded-md border border-[#9BF0CF]/50 bg-[#9BF0CF]/10 px-3 py-1.5 text-sm text-[#2f9c72]">
+            <span className="flex items-center gap-2 rounded-md border border-[hsl(var(--success))]/50 bg-[hsl(var(--success))]/10 px-3 py-1.5 text-sm text-[hsl(var(--success))]">
               <Check className="h-4 w-4" /> Key added in this browser
             </span>
             <Button variant="outline" onClick={testKey} disabled={testing}>
@@ -272,7 +272,7 @@ function SettingsInner() {
           <p
             className={`mt-3 rounded-md border px-3 py-2 text-sm ${
               testResult.ok
-                ? 'border-[#9BF0CF]/50 bg-[#9BF0CF]/10 text-[#2f9c72]'
+                ? 'border-[hsl(var(--success))]/50 bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]'
                 : 'border-destructive/40 bg-destructive/10 text-destructive'
             }`}
           >
@@ -297,7 +297,7 @@ function SettingsInner() {
           <div className="mt-4 space-y-3">
             <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bar-gradient">
-                <Crown className="h-5 w-5 text-white" />
+                <Crown className="h-5 w-5 on-gradient" />
               </span>
               <div className="flex-1">
                 <p className="font-medium text-foreground">Pro plan active</p>

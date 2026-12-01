@@ -134,7 +134,7 @@ function DashboardInner() {
           <div className="flex items-center gap-3">
             <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${proActive ? 'bar-gradient' : 'border bg-background'}`}>
               {proActive ? (
-                <Crown className="h-5 w-5 text-white" />
+                <Crown className="h-5 w-5 on-gradient" />
               ) : (
                 <BookOpen className="h-4 w-4 text-primary" />
               )}

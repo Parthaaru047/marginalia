@@ -324,7 +324,7 @@ function GenerateInner() {
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                     status === 'done'
-                      ? 'border-transparent bg-[#9BF0CF]/25 text-[#2f9c72]'
+                      ? 'border-transparent bg-[hsl(var(--success))]/25 text-[hsl(var(--success))]'
                       : status === 'running'
                         ? 'border-primary text-primary'
                         : status === 'failed'
@@ -381,8 +381,8 @@ function GenerateInner() {
         )}
 
         {finished && (
-          <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-[#9BF0CF]/50 bg-[#9BF0CF]/10 px-6 py-8 text-center">
-            <Check className="h-6 w-6 text-[#2f9c72]" />
+          <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-[hsl(var(--success))]/50 bg-[hsl(var(--success))]/10 px-6 py-8 text-center">
+            <Check className="h-6 w-6 text-[hsl(var(--success))]" />
             <p className="font-heading text-lg font-semibold">
               All topics written
             </p>

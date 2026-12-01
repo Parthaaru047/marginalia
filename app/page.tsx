@@ -35,7 +35,7 @@ function DemoUnspool() {
           <Upload className="h-3.5 w-3.5 text-primary" />
         </span>
         <span className="font-medium text-foreground">syllabus-cs301.pdf</span>
-        <span className="ml-auto rounded-full border border-[#6ee7b7]/40 bg-[#6ee7b7]/10 px-2.5 py-0.5 text-xs font-medium text-[#2f9c72]">
+        <span className="ml-auto rounded-full border border-[hsl(var(--success))]/40 bg-[hsl(var(--success))]/10 px-2.5 py-0.5 text-xs font-medium text-[hsl(var(--success))]">
           5 topics found
         </span>
       </div>
@@ -50,7 +50,7 @@ function DemoUnspool() {
             className="flex items-center gap-3 rounded-xl border bg-background px-4 py-3"
           >
             <span className="flex h-5 w-5 items-center justify-center rounded-full bar-gradient">
-              <Check className="h-3 w-3 text-white" />
+              <Check className="h-3 w-3 on-gradient" />
             </span>
             <span className="font-reading text-[15px]">{topic}</span>
             <motion.span
@@ -142,7 +142,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bar-gradient shadow-md shadow-primary/30">
-              <Sparkles className="h-4 w-4 text-white" />
+              <Sparkles className="h-4 w-4 on-gradient" />
             </span>
             <span className="font-heading text-lg font-semibold">Marginalia</span>
           </Link>
@@ -181,7 +181,7 @@ export default function LandingPage() {
                 transition={spring}
                 className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3.5 py-1.5 text-xs font-medium text-foreground"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#2f9c72]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-[hsl(var(--success))]" />
                 Your Gemini key never leaves your browser
               </motion.p>
               <motion.h1
@@ -318,8 +318,8 @@ export default function LandingPage() {
                   <ul className="mt-6 space-y-2.5">
                     {plan.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm">
-                        <span className="mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#6ee7b7]/20">
-                          <Check className="h-3 w-3 text-[#2f9c72]" />
+                        <span className="mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[hsl(var(--success))]/20">
+                          <Check className="h-3 w-3 text-[hsl(var(--success))]" />
                         </span>
                         {f}
                       </li>
@@ -342,7 +342,7 @@ export default function LandingPage() {
         <section className="border-t border-border/60 bg-card/40">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 sm:flex-row sm:items-center sm:px-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bar-gradient shadow-lg shadow-primary/25">
-              <FileDown className="h-5 w-5 text-white" />
+              <FileDown className="h-5 w-5 on-gradient" />
             </div>
             <div className="flex-1">
               <h2 className="font-heading text-xl font-semibold">

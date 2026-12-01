@@ -2,55 +2,149 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 225 67% 98%;
-    --foreground: 233 45% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 233 45% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 233 45% 10%;
-    --primary: 228 100% 62%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 228 30% 94%;
-    --secondary-foreground: 233 35% 18%;
-    --muted: 228 28% 95%;
-    --muted-foreground: 229 14% 42%;
-    --accent: 228 30% 94%;
-    --accent-foreground: 233 35% 18%;
-    --success: 158 76% 42%;
-    --destructive: 0 74% 48%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 229 24% 88%;
-    --input: 229 24% 80%;
-    --ring: 228 100% 62%;
-    --radius: 0.75rem;
-    --glow: 228 100% 66%;
-  }
+/*
+ * Theme architecture: data-theme family (ink | sage) x .dark mode.
+ * Selector order matters — later blocks win on equal specificity,
+ * so dark blocks come after their light family block.
+ */
 
-  .dark {
-    --background: 230 60% 8%;
-    --foreground: 228 50% 96%;
-    --card: 232 44% 11%;
-    --card-foreground: 228 50% 96%;
-    --popover: 232 44% 11%;
-    --popover-foreground: 228 50% 96%;
-    --primary: 229 100% 68%;
-    --primary-foreground: 233 45% 8%;
-    --secondary: 233 32% 17%;
-    --secondary-foreground: 228 35% 92%;
-    --muted: 233 30% 15%;
-    --muted-foreground: 228 16% 68%;
-    --accent: 233 32% 17%;
-    --accent-foreground: 228 35% 92%;
-    --success: 158 76% 56%;
-    --destructive: 0 72% 58%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 233 26% 21%;
-    --input: 233 26% 28%;
-    --ring: 229 100% 68%;
-    --glow: 229 100% 66%;
-  }
+/* 1. Ink & Paper — light (default) */
+:root,
+[data-theme='ink'] {
+  --background: 42 54% 94%;        /* #F7F3EA */
+  --foreground: 24 10% 10%;        /* #1C1917 */
+  --card: 43 100% 99%;             /* #FFFDF8 */
+  --card-foreground: 24 10% 10%;
+  --popover: 43 100% 99%;
+  --popover-foreground: 24 10% 10%;
+  --primary: 215 51% 25%;          /* #1F3A5F */
+  --primary-foreground: 43 100% 99%;
+  --secondary: 39 36% 89%;         /* #EDE6D9 */
+  --secondary-foreground: 24 10% 14%;
+  --muted: 39 30% 91%;
+  --muted-foreground: 30 9% 38%;   /* #6B6259 */
+  --accent: 38 41% 85%;            /* #E8DCC8 */
+  --accent-foreground: 24 10% 14%;
+  --success: 138 25% 39%;
+  --success-foreground: 43 100% 99%;
+  --destructive: 12 65% 42%;
+  --destructive-foreground: 43 100% 99%;
+  --border: 38 27% 82%;            /* #DED5C6 */
+  --input: 38 22% 77%;
+  --ring: 210 49% 36%;             /* #2F5D8A */
+  --glow: 10 59% 44%;              /* #B4442E — citation accent */
+  --radius: 0.75rem;
+
+  --grad-1: #1f3a5f;
+  --grad-2: #2f5d8a;
+  --grad-3: #b4442e;
+  --grad-contrast: #fffdf8;
+  --wash-1: rgba(180, 68, 46, 0.1);
+  --wash-2: rgba(183, 121, 31, 0.08);
+  --wash-3: rgba(47, 93, 138, 0.08);
+}
+
+/* 2. Ink & Paper — dark */
+[data-theme='ink'].dark {
+  --background: 30 18% 7%;         /* #14110E */
+  --foreground: 36 43% 93%;        /* #F5EFE6 */
+  --card: 30 15% 10%;              /* #1E1A16 */
+  --card-foreground: 36 43% 93%;
+  --popover: 30 15% 10%;
+  --popover-foreground: 36 43% 93%;
+  --primary: 34 56% 63%;           /* #D6A86C */
+  --primary-foreground: 24 10% 10%;
+  --secondary: 30 17% 14%;         /* #2A241E */
+  --secondary-foreground: 36 43% 93%;
+  --muted: 30 15% 13%;
+  --muted-foreground: 33 18% 66%;  /* #B8AA99 */
+  --accent: 28 20% 19%;            /* #3A3027 */
+  --accent-foreground: 36 43% 93%;
+  --success: 136 22% 71%;
+  --success-foreground: 24 10% 10%;
+  --destructive: 10 60% 60%;
+  --destructive-foreground: 24 10% 10%;
+  --border: 30 18% 20%;            /* #3B3229 */
+  --input: 30 18% 25%;
+  --ring: 34 56% 63%;              /* #D6A86C */
+  --glow: 32 62% 68%;              /* #E0B07A */
+
+  --grad-1: #d6a86c;
+  --grad-2: #e0b07a;
+  --grad-3: #c46b4f;
+  --grad-contrast: #1c1917;
+  --wash-1: rgba(224, 176, 122, 0.07);
+  --wash-2: rgba(183, 121, 31, 0.06);
+  --wash-3: rgba(47, 93, 138, 0.07);
+}
+
+/* 3. Sage Studio — light */
+[data-theme='sage'] {
+  --background: 113 17% 92%;       /* #E8EFE7 */
+  --foreground: 147 17% 13%;       /* #1B2620 */
+  --card: 90 40% 98%;              /* #FBFDF9 */
+  --card-foreground: 147 17% 13%;
+  --popover: 90 40% 98%;
+  --popover-foreground: 147 17% 13%;
+  --primary: 163 33% 27%;          /* #2F5D50 */
+  --primary-foreground: 90 40% 98%;
+  --secondary: 125 17% 88%;        /* #DBE7DC */
+  --secondary-foreground: 147 17% 16%;
+  --muted: 125 14% 90%;
+  --muted-foreground: 133 7% 39%;  /* #5D6B60 */
+  --accent: 22 52% 87%;            /* #EFD9CC */
+  --accent-foreground: 147 17% 16%;
+  --success: 136 22% 39%;
+  --success-foreground: 90 40% 98%;
+  --destructive: 12 65% 42%;
+  --destructive-foreground: 90 40% 98%;
+  --border: 129 14% 82%;           /* #CBD9CD */
+  --input: 129 14% 76%;
+  --ring: 163 33% 27%;             /* #2F5D50 */
+  --glow: 16 45% 49%;              /* #B56245 — citation accent */
+  --radius: 0.75rem;
+
+  --grad-1: #2f5d50;
+  --grad-2: #5c8f77;
+  --grad-3: #c47a5a;
+  --grad-contrast: #fbfdf9;
+  --wash-1: rgba(47, 93, 80, 0.1);
+  --wash-2: rgba(196, 122, 90, 0.08);
+  --wash-3: rgba(92, 143, 119, 0.09);
+}
+
+/* 4. Sage Studio — dark */
+[data-theme='sage'].dark {
+  --background: 154 20% 7%;        /* #0E1512 */
+  --foreground: 128 18% 92%;       /* #E8F0E9 */
+  --card: 150 19% 11%;             /* #16201B */
+  --card-foreground: 128 18% 92%;
+  --popover: 150 19% 11%;
+  --popover-foreground: 128 18% 92%;
+  --primary: 153 29% 67%;          /* #8FC7AE */
+  --primary-foreground: 154 20% 7%;
+  --secondary: 148 18% 14%;        /* #1E2B24 */
+  --secondary-foreground: 128 18% 92%;
+  --muted: 148 15% 13%;
+  --muted-foreground: 137 10% 67%; /* #A3B5A8 */
+  --accent: 146 16% 20%;           /* #2A3A31 */
+  --accent-foreground: 128 18% 92%;
+  --success: 136 18% 68%;
+  --success-foreground: 154 20% 7%;
+  --destructive: 10 60% 60%;
+  --destructive-foreground: 154 20% 7%;
+  --border: 144 15% 20%;           /* #2B3A31 */
+  --input: 144 15% 25%;
+  --ring: 153 29% 67%;             /* #8FC7AE */
+  --glow: 19 57% 65%;              /* #D99474 */
+
+  --grad-1: #8fc7ae;
+  --grad-2: #7fa98f;
+  --grad-3: #d99474;
+  --grad-contrast: #0e1512;
+  --wash-1: rgba(143, 199, 174, 0.07);
+  --wash-2: rgba(217, 148, 116, 0.06);
+  --wash-3: rgba(92, 143, 119, 0.08);
 }
 
 @layer base {
@@ -59,6 +153,7 @@
   }
   html {
     scroll-behavior: smooth;
+    background: hsl(var(--background));
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -71,7 +166,7 @@
     letter-spacing: -0.02em;
   }
   ::selection {
-    background: rgba(79, 107, 255, 0.28);
+    background: color-mix(in srgb, var(--grad-2) 24%, transparent);
   }
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -87,26 +182,16 @@
     font-family: var(--font-newsreader), Georgia, serif;
   }
 
-  /* Gradient text for display headings */
-  .text-gradient {
-    background: linear-gradient(
-      100deg,
-      hsl(var(--foreground)) 0%,
-      hsl(var(--glow)) 55%,
-      #4fd1b8 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* Solid editorial heading color (restrained; no rainbow text) */
+  .text-gradient,
   .text-gradient-primary {
-    background: linear-gradient(100deg, #4f6bff 0%, #38bdf8 60%, #6ee7b7 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: hsl(var(--foreground));
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
   }
 
-  /* Ambient page washes — quiet, layered light, not loud banners */
+  /* Ambient page washes — quiet, layered light, under 10% opacity */
   .bg-wash {
     position: relative;
     isolation: isolate;
@@ -117,78 +202,38 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(
-        42rem 26rem at 12% -6%,
-        rgba(79, 107, 255, 0.14),
-        transparent 65%
-      ),
-      radial-gradient(
-        36rem 24rem at 88% 4%,
-        rgba(56, 189, 248, 0.1),
-        transparent 65%
-      ),
-      radial-gradient(
-        40rem 28rem at 50% 110%,
-        rgba(110, 231, 183, 0.09),
-        transparent 65%
-      );
+      radial-gradient(42rem 26rem at 12% -6%, var(--wash-1), transparent 65%),
+      radial-gradient(36rem 24rem at 88% 4%, var(--wash-2), transparent 65%),
+      radial-gradient(40rem 28rem at 50% 110%, var(--wash-3), transparent 65%);
     pointer-events: none;
   }
-  .dark .bg-wash::before {
-    background:
-      radial-gradient(
-        42rem 26rem at 12% -6%,
-        rgba(79, 107, 255, 0.22),
-        transparent 65%
-      ),
-      radial-gradient(
-        36rem 24rem at 88% 4%,
-        rgba(56, 189, 248, 0.12),
-        transparent 65%
-      ),
-      radial-gradient(
-        40rem 28rem at 50% 110%,
-        rgba(110, 231, 183, 0.08),
-        transparent 65%
-      );
-  }
 
-  /* Glass surface for cards that sit on washes */
+  /* Warm solid surface for stacked bars/headers */
   .glass {
-    background: color-mix(in srgb, hsl(var(--card)) 72%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, hsl(var(--card)) 88%, transparent);
   }
 
-  /* Liquid-glass surface — more pronounced frost with inner highlight */
+  /* Book-cover surface: solid warm card, hairline border, soft shadow */
   .glass-liquid {
-    background: color-mix(in srgb, hsl(var(--card)) 60%, transparent);
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    box-shadow:
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 18%, transparent),
-      0 8px 32px -12px rgba(14, 19, 48, 0.18);
-    border: 1px solid color-mix(in srgb, hsl(var(--border)) 50%, transparent);
+    background: hsl(var(--card));
+    box-shadow: 0 12px 34px -18px rgba(28, 25, 23, 0.22);
+    border: 1px solid hsl(var(--border) / 0.7);
   }
   .dark .glass-liquid {
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-      0 8px 32px -12px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 34px -18px rgba(0, 0, 0, 0.5);
   }
 
-  /* Frosted card — semi-transparent with blur, for stacking on washes */
+  /* Panel surface: solid warm card with hairline border */
   .glass-card {
-    background: color-mix(in srgb, hsl(var(--card)) 78%, transparent);
-    backdrop-filter: blur(16px) saturate(1.25);
-    -webkit-backdrop-filter: blur(16px) saturate(1.25);
-    border: 1px solid color-mix(in srgb, hsl(var(--border)) 60%, transparent);
-    box-shadow: 0 4px 24px -10px rgba(14, 19, 48, 0.12);
+    background: color-mix(in srgb, hsl(var(--card)) 92%, transparent);
+    border: 1px solid hsl(var(--border) / 0.8);
+    box-shadow: 0 12px 34px -18px rgba(28, 25, 23, 0.22);
   }
   .dark .glass-card {
-    box-shadow: 0 4px 24px -10px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 34px -18px rgba(0, 0, 0, 0.45);
   }
 
-  /* Gradient border: wrap content, inner card keeps solid bg */
+  /* Gradient hairline border around a solid card */
   .border-gradient {
     position: relative;
     border: 1px solid transparent;
@@ -196,40 +241,61 @@
       linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
       linear-gradient(
           120deg,
-          rgba(79, 107, 255, 0.55),
-          rgba(56, 189, 248, 0.35) 50%,
-          rgba(110, 231, 183, 0.35)
+          color-mix(in srgb, var(--grad-1) 55%, transparent),
+          color-mix(in srgb, var(--grad-2) 40%, transparent) 50%,
+          color-mix(in srgb, var(--grad-3) 40%, transparent)
         )
         border-box;
   }
 
   .btn-gradient {
-    background: linear-gradient(120deg, #4f6bff 0%, #3f7bff 55%, #2fb98f 130%);
-    color: #fff;
+    background: linear-gradient(
+      120deg,
+      var(--grad-1) 0%,
+      var(--grad-2) 60%,
+      var(--grad-3) 140%
+    );
+    color: var(--grad-contrast);
     transition:
       box-shadow 0.25s ease,
       transform 0.15s ease,
       filter 0.25s ease;
   }
   .btn-gradient:hover {
-    filter: brightness(1.08);
-    box-shadow:
-      0 8px 28px -8px rgba(79, 107, 255, 0.55),
-      0 2px 10px -2px rgba(47, 185, 143, 0.35);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 34px -18px color-mix(in srgb, var(--grad-1) 65%, transparent);
   }
   .btn-gradient:active {
     transform: translateY(1px) scale(0.99);
   }
 
-  /* Soft mint progress/progression bar */
+  /* Text/icon color for content sitting on a gradient surface */
+  .on-gradient {
+    color: var(--grad-contrast);
+  }
+
+  /* Quiet progression bar */
   .bar-gradient {
-    background: linear-gradient(90deg, #4f6bff 0%, #38bdf8 55%, #6ee7b7 100%);
+    background: linear-gradient(90deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
   }
 
   .ring-glow {
     box-shadow:
-      0 0 0 1px rgba(79, 107, 255, 0.35),
-      0 12px 40px -12px rgba(79, 107, 255, 0.35);
+      0 0 0 1px color-mix(in srgb, hsl(var(--ring)) 35%, transparent),
+      0 12px 34px -18px color-mix(in srgb, hsl(var(--ring)) 45%, transparent);
+  }
+
+  /* Citation chip — proofreader-mark styling, not a badge */
+  .citation-chip {
+    color: hsl(var(--glow));
+    background: color-mix(in srgb, hsl(var(--glow)) 12%, transparent);
+    border: 1px solid color-mix(in srgb, hsl(var(--glow)) 35%, transparent);
+  }
+
+  /* Book-margin surface for source/reference panels */
+  .margin-panel {
+    background: hsl(var(--accent) / 0.45);
+    border: 1px solid hsl(var(--border) / 0.8);
   }
 
   .card-lift {
@@ -239,8 +305,8 @@
       border-color 0.25s ease;
   }
   .card-lift:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 34px -16px rgba(14, 19, 48, 0.35);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 34px -18px rgba(28, 25, 23, 0.22);
     border-color: hsl(var(--ring) / 0.45);
   }
 
@@ -299,9 +365,6 @@
   .prose-notes strong {
     font-weight: 600;
     color: hsl(var(--glow) / 0.95);
-  }
-  .dark .prose-notes strong {
-    color: #9db1ff;
   }
   .prose-notes blockquote {
     border-left: 3px solid hsl(var(--glow));
@@ -390,8 +453,8 @@
     max-height: none !important;
   }
   body {
-    background: #ffffff !important;
-    color: #0e1330 !important;
+    background: #fffdf8 !important;
+    color: #1c1917 !important;
   }
   .prose-notes {
     max-width: none;

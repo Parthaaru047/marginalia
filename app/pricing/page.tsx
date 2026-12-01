@@ -107,7 +107,7 @@ export default function PricingPage() {
         description: 'Monthly subscription — unlimited notes, bulk export, flashcards',
         order_id: data.orderId,
         prefill: { email: user.email ?? '' },
-        theme: { color: '#3B5BFF' },
+        theme: { color: '#2F5D8A' },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -152,7 +152,7 @@ export default function PricingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bar-gradient shadow-md shadow-primary/30">
-              <Sparkles className="h-4 w-4 text-white" />
+              <Sparkles className="h-4 w-4 on-gradient" />
             </span>
             <span className="font-heading text-lg font-semibold">Marginalia</span>
           </Link>
@@ -197,8 +197,8 @@ export default function PricingPage() {
               <ul className="mt-6 space-y-2.5">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#6ee7b7]/20">
-                      <Check className="h-3 w-3 text-[#2f9c72]" />
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--success))]/20">
+                      <Check className="h-3 w-3 text-[hsl(var(--success))]" />
                     </span>
                     {f}
                   </li>

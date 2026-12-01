@@ -477,7 +477,7 @@ function SyllabusInner() {
             ))}
           </div>
 
-          <div className="glass-card sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-xl px-5 py-3.5 shadow-lg shadow-ink/5">
+          <div className="glass-card sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-xl px-5 py-3.5 shadow-lg shadow-black/5">
             <p className="text-sm text-muted-foreground">
               Saving creates {topicTotal} topics. Generating notes happens next,
               one topic at a time.

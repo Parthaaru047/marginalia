@@ -90,7 +90,7 @@ export default function OnboardingPage() {
       >
         <div className="mb-8 flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bar-gradient shadow-md shadow-primary/30">
-            <Sparkles className="h-4 w-4 text-white" />
+            <Sparkles className="h-4 w-4 on-gradient" />
           </span>
           <span className="font-heading text-lg font-semibold">Marginalia</span>
         </div>

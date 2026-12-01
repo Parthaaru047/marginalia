@@ -82,11 +82,11 @@ function AuthForm() {
       <div className="w-full max-w-sm">
         <Link href="/" className="mb-8 flex items-center justify-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bar-gradient shadow-md shadow-primary/30">
-            <Sparkles className="h-4 w-4 text-white" />
+            <Sparkles className="h-4 w-4 on-gradient" />
           </span>
           <span className="font-heading text-lg font-semibold">Marginalia</span>
         </Link>
-        <div className="border-gradient rounded-2xl p-6 shadow-xl shadow-ink/10 sm:p-8">
+        <div className="border-gradient rounded-2xl p-6 shadow-xl shadow-black/10 sm:p-8">
           <h1 className="font-heading text-2xl font-semibold">
             {mode === 'signup' ? 'Create your account' : 'Welcome back'}
           </h1>

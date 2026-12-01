@@ -1,17 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useTheme } from 'next-themes';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   BookOpen,
   Upload,
   Library,
   Settings,
-  Sun,
-  Moon,
   LogOut,
   Menu,
   X,
@@ -19,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth-provider';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 
 const NAV = [
   { href: '/dashboard', label: 'Dashboard', icon: BookOpen },
@@ -26,56 +25,6 @@ const NAV = [
   { href: '/library', label: 'Notes library', icon: Library },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
-
-function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  const isDark = mounted && resolvedTheme === 'dark';
-
-  return (
-    <button
-      aria-label="Toggle dark mode"
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="relative flex h-7 w-[52px] items-center rounded-full border border-border/60 bg-secondary/50 px-0.5 transition-colors hover:bg-secondary/80"
-    >
-      <motion.span
-        layout
-        transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-        className={`flex h-5 w-5 items-center justify-center rounded-full text-white shadow-sm ${
-          isDark
-            ? 'ml-auto bg-indigo-500'
-            : 'mr-auto bg-amber-400'
-        }`}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {isDark ? (
-            <motion.span
-              key="sun"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Sun className="h-3 w-3" />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="moon"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Moon className="h-3 w-3" />
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.span>
-    </button>
-  );
-}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -142,7 +91,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            <ThemeSwitcher />
             <Button
               variant="ghost"
               size="icon"
@@ -182,15 +131,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </span>
           <span className="font-heading font-semibold">Marginalia</span>
         </Link>
-        <ThemeToggle />
+        <ThemeSwitcher />
       </div>
 
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 backdrop-blur-sm"
-            style={{ background: 'rgba(14,19,48,0.5)' }}
+            className="absolute inset-0 backdrop-blur-sm bg-foreground/40"
             onClick={() => setOpen(false)}
           />
           <motion.aside

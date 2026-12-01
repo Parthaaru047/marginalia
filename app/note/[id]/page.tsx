@@ -132,7 +132,7 @@ function NoteInner({ id }: { id: string }) {
         </Button>
         <div className="flex items-center gap-1.5">
           {saved && (
-            <span className="mr-1 flex items-center gap-1 text-xs text-[#2f9c72]">
+            <span className="mr-1 flex items-center gap-1 text-xs text-[hsl(var(--success))]">
               <Check className="h-3.5 w-3.5" /> Saved
             </span>
           )}
