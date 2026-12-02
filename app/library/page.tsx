@@ -15,9 +15,10 @@ import { AppShell } from '@/components/app-shell';
 import { RequireAuth } from '@/components/require-auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useStudyData } from '@/hooks/use-study-data';
 import { useAuth } from '@/components/auth-provider';
-import { combineNotes, exportDocx, exportMarkdown, printNote } from '@/lib/export-client';
+import { bulkExport, type BulkFormat } from '@/lib/export-client';
 import type { Note } from '@/lib/types';
 
 function LibraryInner() {
@@ -26,6 +27,7 @@ function LibraryInner() {
   const reduce = useReducedMotion();
   const [query, setQuery] = useState('');
   const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
   const isPro = profile?.plan === 'pro' &&
     profile?.pro_expires_at &&
     new Date(profile.pro_expires_at).getTime() > Date.now();
@@ -58,22 +60,23 @@ function LibraryInner() {
     return bySubject;
   }, [notes, query]);
 
-  async function bulkExport(kind: 'unit' | 'subject', groupNotes: Note[], label: string) {
+  async function runBulkExport(format: BulkFormat, groupNotes: Note[], label: string) {
     if (!isPro) return;
     setExporting(true);
+    setExportError(null);
     try {
-      const combined = combineNotes(
+      await bulkExport(
         groupNotes.map((n) => ({
           title: n.title,
           content: n.content,
-          subjectName: kind === 'subject' ? n.subject_name : undefined,
-          unitName: kind === 'subject' ? n.unit_name : undefined,
-        }))
+          subjectName: undefined,
+          unitName: undefined,
+        })),
+        format,
+        label
       );
-      await exportDocx(
-        combined.markdown,
-        kind === 'subject' ? `${label} — all units` : `${label}`
-      );
+    } catch (err) {
+      setExportError((err as Error).message);
     } finally {
       setExporting(false);
     }
@@ -101,26 +104,29 @@ function LibraryInner() {
           </p>
         </div>
         {notes.length > 0 && (
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              disabled={exporting}
-              onClick={() =>
-                bulkExport(
-                  'subject',
-                  notes,
-                  notes[0]?.subject_name || 'Notes'
-                )
-              }
-            >
-              {exporting ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <FileText className="mr-2 h-4 w-4" />
-              )}
-              Export all as DOCX
-            </Button>
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" disabled={exporting}>
+                {exporting ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <FileText className="mr-2 h-4 w-4" />
+                )}
+                Export all as…
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => runBulkExport('docx', notes, notes[0]?.subject_name || 'Notes')}>
+                Word document (.docx)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => runBulkExport('pdf', notes, notes[0]?.subject_name || 'Notes')}>
+                PDF (via print dialog)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => runBulkExport('markdown', notes, notes[0]?.subject_name || 'Notes')}>
+                Markdown (.md)
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </div>
 
@@ -164,21 +170,17 @@ function LibraryInner() {
                   {subjectName}
                 </h2>
                 {isPro && (
-                  <Button
-                    size="sm"
-                    variant="ghost"
+                  <ExportMenu
                     disabled={exporting}
-                    onClick={() =>
-                      bulkExport(
-                        'subject',
+                    onPick={(format) =>
+                      runBulkExport(
+                        format,
                         Array.from(byUnit.values()).flat(),
                         subjectName
                       )
                     }
-                  >
-                    <FileText className="mr-2 h-3.5 w-3.5" />
-                    Export subject
-                  </Button>
+                    label={`Export ${subjectName}`}
+                  />
                 )}
               </div>
               <div className="mt-4 space-y-6">
@@ -189,15 +191,11 @@ function LibraryInner() {
                         {unitName}
                       </p>
                       {isPro && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
+                        <ExportMenu
                           disabled={exporting}
-                          onClick={() => bulkExport('unit', unitNotes, unitName)}
-                        >
-                          <FileText className="mr-2 h-3.5 w-3.5" />
-                          Export unit
-                        </Button>
+                          onPick={(format) => runBulkExport(format, unitNotes, unitName)}
+                          label={`Export ${unitName}`}
+                        />
                       )}
                     </div>
                     <ul className="mt-2 space-y-1.5">
@@ -243,6 +241,12 @@ function LibraryInner() {
         </div>
       )}
 
+      {exportError && (
+        <p className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {exportError}
+        </p>
+      )}
+
       {!isPro && notes.length > 1 && (
         <p className="mt-10 glass-card rounded-lg px-4 py-3 text-sm text-muted-foreground">
           Pro adds DOCX export and one-click exports for a whole unit or
@@ -264,5 +268,37 @@ export default function LibraryPage() {
         <LibraryInner />
       </AppShell>
     </RequireAuth>
+  );
+}
+
+function ExportMenu({
+  disabled,
+  onPick,
+  label,
+}: {
+  disabled: boolean;
+  onPick: (format: BulkFormat) => void;
+  label: string;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button size="sm" variant="ghost" disabled={disabled} aria-label={label}>
+          <FileText className="mr-2 h-3.5 w-3.5" />
+          Export
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => onPick('docx')}>
+          Word document (.docx)
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => onPick('pdf')}>
+          PDF (via print dialog)
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => onPick('markdown')}>
+          Markdown (.md)
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
