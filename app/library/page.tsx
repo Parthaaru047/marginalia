@@ -52,12 +52,23 @@ function LibraryInner() {
       if (!byUnit.has(note.unit_name)) byUnit.set(note.unit_name, []);
       byUnit.get(note.unit_name)!.push(note);
     }
-    bySubject.forEach((byUnit) => {
-      byUnit.forEach((unitNotes, unitName) => {
-        byUnit.set(unitName, [...unitNotes].sort((a, b) => a.topic_position - b.topic_position));
+    // Sort groups by their newest note (new subjects/units first),
+    // while notes inside each unit stay in syllabus topic order.
+    const newest = (ns: Note[]) =>
+      ns.reduce((acc, n) => (n.created_at > acc ? n.created_at : acc), '');
+    const sortedBySubject = Array.from(bySubject.entries())
+      .map(([subjectName, byUnit]) => {
+        const sortedUnits = Array.from(byUnit.entries()).sort(
+          (a, b) => newest(b[1]).localeCompare(newest(a[1]))
+        );
+        return [subjectName, new Map(sortedUnits)] as const;
+      })
+      .sort((a, b) => {
+        const aNewest = newest(Array.from(a[1].values()).flat());
+        const bNewest = newest(Array.from(b[1].values()).flat());
+        return bNewest.localeCompare(aNewest);
       });
-    });
-    return bySubject;
+    return new Map(sortedBySubject);
   }, [notes, query]);
 
   async function runBulkExport(format: BulkFormat, groupNotes: Note[], label: string) {
