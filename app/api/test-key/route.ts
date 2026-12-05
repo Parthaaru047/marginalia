@@ -21,9 +21,9 @@ function rateLimited(ip: string): boolean {
   buckets.set(ip, hits);
   // Opportunistic cleanup so the map cannot grow unbounded.
   if (buckets.size > 1000) {
-    for (const [key, times] of buckets) {
+    buckets.forEach((times, key) => {
       if (!times.some((t) => t > windowStart)) buckets.delete(key);
-    }
+    });
   }
   return false;
 }
