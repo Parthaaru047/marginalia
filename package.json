@@ -60,6 +60,7 @@
     "lucide-react": "^0.446.0",
     "mammoth": "^1.13.0",
     "marked": "^18.4.0",
+    "mermaid": "^12.4.1",
     "next": "13.5.1",
     "next-themes": "^0.3.0",
     "pdfjs-dist": "^6.5.438",

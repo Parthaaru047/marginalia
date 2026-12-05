@@ -2,14 +2,16 @@ import type { NextRequest } from 'next/server';
 import { GoogleGenAI, Type } from '@google/genai';
 import type { GenerateContentConfig } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
+import { getGeminiModel } from '@/lib/gemini-model';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
 
-// Default model for the Gemini free tier. Override with GEMINI_MODEL.
-// If a model is unavailable for a key, FALLBACK_MODELS are tried in order, and
-// if none of those work the route asks Google which models the key can use.
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+// Default model for the Gemini free tier, shared with /api/test-key.
+// Override with GEMINI_MODEL. If a model is unavailable for a key,
+// FALLBACK_MODELS are tried in order, and if none of those work the
+// route asks Google which models the key can use.
+const MODEL = getGeminiModel();
 const FALLBACK_MODELS = [
   'gemini-3.1-flash-lite',
   'gemini-3.5-flash',
@@ -571,6 +573,7 @@ export async function POST(req: NextRequest) {
 
   const readable = new ReadableStream({
     async start(controller) {
+      let streamFailed = false;
       try {
         for await (const chunk of activeStream) {
           const text = chunk.text;
@@ -578,6 +581,7 @@ export async function POST(req: NextRequest) {
         }
         controller.close();
       } catch (err) {
+        streamFailed = true;
         const status = (err as { status?: number }).status;
         const message =
           status === 429
@@ -586,6 +590,15 @@ export async function POST(req: NextRequest) {
 
         controller.enqueue(encoder.encode(`\n\n[[error:${message}]]`));
         controller.close();
+      }
+      // The quota was consumed up-front; refund it when no note content was
+      // produced so failed attempts never burn a free generation.
+      if (streamFailed && body.mode === 'note') {
+        const admin = createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL!,
+          process.env.SUPABASE_SERVICE_ROLE_KEY!
+        );
+        await admin.rpc('rpc_refund_note_quota', { p_user_id: user.id });
       }
     },
   });

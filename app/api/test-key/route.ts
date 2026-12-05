@@ -1,9 +1,45 @@
 import type { NextRequest } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { getGeminiModel } from '@/lib/gemini-model';
 
 export const runtime = 'nodejs';
 
+// Simple per-IP token bucket: 5 requests per minute per IP.
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS = 5;
+const buckets = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const windowStart = now - WINDOW_MS;
+  const hits = (buckets.get(ip) ?? []).filter((t) => t > windowStart);
+  if (hits.length >= MAX_REQUESTS) {
+    buckets.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  buckets.set(ip, hits);
+  // Opportunistic cleanup so the map cannot grow unbounded.
+  if (buckets.size > 1000) {
+    for (const [key, times] of buckets) {
+      if (!times.some((t) => t > windowStart)) buckets.delete(key);
+    }
+  }
+  return false;
+}
+
 export async function POST(req: NextRequest) {
+  const ip =
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    req.headers.get('x-real-ip') ||
+    'unknown';
+  if (rateLimited(ip)) {
+    return Response.json(
+      { ok: false, message: 'Too many key checks in a minute. Wait a moment and try again.' },
+      { status: 429 }
+    );
+  }
+
   const apiKey = req.headers.get('x-gemini-key');
   if (!apiKey) {
     return Response.json(
@@ -14,7 +50,7 @@ export async function POST(req: NextRequest) {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const candidates = [
-      process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite',
+      getGeminiModel(),
       'gemini-3.5-flash-lite',
       'gemini-2.5-flash-lite',
     ].filter((m, i, arr) => arr.indexOf(m) === i);
@@ -73,7 +109,7 @@ export async function POST(req: NextRequest) {
     if (status === 404 || /not found|not supported/i.test(message)) {
       return Response.json({
         ok: false,
-        message: `The model "${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}" is not available for this key. Update the GEMINI_MODEL setting to a current free-tier Flash model from ai.google.dev/gemini-api/docs/models.`,
+        message: `The model "${getGeminiModel()}" is not available for this key. Update the GEMINI_MODEL setting to a current free-tier Flash model from ai.google.dev/gemini-api/docs/models.`,
       });
     }
     if (/fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|network/i.test(message)) {

@@ -116,10 +116,17 @@ function GenerateInner() {
         if (!text) return 'quota';
       }
 
+      // A stream that ended with an error marker produced a truncated note.
+      // Never save it as complete — surface the failure instead.
+      const streamError = /\n\n\[\[error:(.+?)\]\]/.exec(text);
+      if (streamError) {
+        return 'failed';
+      }
+
       if (error && !text) return 'failed';
 
       const supabase = getSupabase();
-      const clean = text.replace(/\n\n\[\[error:.+?\]\]/, '').trim();
+      const clean = text.trim();
       if (clean.length < 40) return 'failed';
 
       const { data: saved, error: saveError } = await supabase
