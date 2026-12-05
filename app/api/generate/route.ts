@@ -147,7 +147,10 @@ Each example must be self-contained and arithmetically or logically correct.
 - Define every symbol below each formula.
 - State the conditions under which each formula applies.
 - For Boolean algebra and digital logic topics, include relevant truth tables as Markdown tables with header-row shading.
-- Describe logic gate circuits, K-maps, flowcharts, timing diagrams, or other diagrams in text form with clear labels (e.g., "Figure 1: ..."). Use structured descriptions that a reader can follow without seeing the image.
+- When the topic involves a process, hierarchy, flow, state machine, or structured relationship, include ONE Mermaid diagram in a fenced code block with the language tag `mermaid`:
+  - Use `flowchart TD` for processes and algorithms, `stateDiagram-v2` for lifecycle/state topics, `erDiagram` for database topics, `mindmap` for taxonomies of concepts.
+  - Keep diagrams under 15 nodes; use short node labels; validate syntax carefully.
+  - The diagram must add understanding that prose alone does not.
 - If this topic has no formulas or diagrams, omit this section entirely.
 
 ## Common exam questions
@@ -185,6 +188,7 @@ Before responding, internally verify that:
 - Every claim is supported by standard theory or the provided syllabus.
 - No unsupported fact, citation, date, statistic or reference has been invented.
 - No LaTeX is left as raw text — all math is wrapped in $...$ or $...$.
+- Every diagram fence is tagged `mermaid` and uses valid Mermaid syntax.
 - No section is truncated or left empty.
 - The response stays strictly within "${input.topic}".`;
 }
