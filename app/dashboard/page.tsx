@@ -179,7 +179,7 @@ function DashboardInner() {
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <Link
           href="/syllabus"
-          className="card-lift group flex items-center gap-4 rounded-xl border bg-card p-5"
+          className="glass-card card-lift group flex items-center gap-4 rounded-xl p-5"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border bg-background">
             <Upload className="h-4 w-4 text-primary" />
@@ -194,7 +194,7 @@ function DashboardInner() {
         </Link>
         <Link
           href="/library"
-          className="card-lift group flex items-center gap-4 rounded-xl border bg-card p-5"
+          className="glass-card card-lift group flex items-center gap-4 rounded-xl p-5"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border bg-background">
             <BookOpen className="h-4 w-4 text-primary" />

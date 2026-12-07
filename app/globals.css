@@ -202,9 +202,9 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(42rem 26rem at 12% -6%, var(--wash-1), transparent 65%),
-      radial-gradient(36rem 24rem at 88% 4%, var(--wash-2), transparent 65%),
-      radial-gradient(40rem 28rem at 50% 110%, var(--wash-3), transparent 65%);
+      radial-gradient(42rem 26rem at 12% -6%, color-mix(in srgb, var(--wash-1) calc(var(--wash-strength, 0.7) * 100%), transparent), transparent 65%),
+      radial-gradient(36rem 24rem at 88% 4%, color-mix(in srgb, var(--wash-2) calc(var(--wash-strength, 0.7) * 100%), transparent), transparent 65%),
+      radial-gradient(40rem 28rem at 50% 110%, color-mix(in srgb, var(--wash-3) calc(var(--wash-strength, 0.7) * 100%), transparent), transparent 65%);
     pointer-events: none;
   }
 

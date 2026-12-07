@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { RequireAuth } from '@/components/require-auth';
+import { AppearanceCustomizer } from '@/components/appearance-customizer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -135,6 +136,9 @@ function SettingsInner() {
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Settings</h1>
       <div className="mt-2 h-1 w-14 rounded-full bar-gradient" />
+
+      {/* Appearance */}
+      <AppearanceCustomizer />
 
       {/* Profile */}
       <section className="border-gradient mt-8 rounded-xl p-6">
