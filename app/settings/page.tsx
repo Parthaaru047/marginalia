@@ -133,7 +133,7 @@ function SettingsInner() {
 
   return (
     <div className="bg-wash min-h-screen">
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8 anim-rise">
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Settings</h1>
       <div className="mt-2 h-1 w-14 rounded-full bar-gradient" />
 

@@ -76,7 +76,7 @@ function DashboardInner() {
 
   return (
     <div className="bg-wash min-h-screen">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 anim-rise">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ function DashboardInner() {
           <Link
             key={s.label}
             href={s.href}
-            className="glass-card card-lift rounded-xl px-4 py-4"
+            className="glass-card card-lift rounded-2xl px-4 py-4"
           >
             <p className="text-gradient-primary font-heading text-2xl font-semibold">{s.value}</p>
             <p className="mt-0.5 text-xs text-muted-foreground">{s.label}</p>
@@ -129,7 +129,7 @@ function DashboardInner() {
         ))}
       </div>
 
-      <div className="glass-card mt-8 rounded-xl p-5">
+      <div className="glass-card mt-8 rounded-2xl p-5">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${proActive ? 'bar-gradient' : 'border bg-background'}`}>
@@ -179,7 +179,7 @@ function DashboardInner() {
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <Link
           href="/syllabus"
-          className="glass-card card-lift group flex items-center gap-4 rounded-xl p-5"
+          className="glass-card card-lift group flex items-center gap-4 rounded-2xl p-5"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border bg-background">
             <Upload className="h-4 w-4 text-primary" />
@@ -194,7 +194,7 @@ function DashboardInner() {
         </Link>
         <Link
           href="/library"
-          className="glass-card card-lift group flex items-center gap-4 rounded-xl p-5"
+          className="glass-card card-lift group flex items-center gap-4 rounded-2xl p-5"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg border bg-background">
             <BookOpen className="h-4 w-4 text-primary" />
@@ -224,7 +224,7 @@ function SetupRow(props: {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col gap-3 rounded-lg border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center"
+      className="flex flex-col gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center"
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-background">
         <props.icon className="h-4 w-4 text-primary" />

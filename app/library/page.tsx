@@ -103,7 +103,7 @@ function LibraryInner() {
 
   return (
     <div className="bg-wash min-h-screen">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8 anim-rise">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-heading text-3xl font-semibold tracking-tight">
@@ -224,7 +224,7 @@ function LibraryInner() {
                         >
                           <Link
                             href={`/note/${note.id}`}
-                            className="glass-card card-lift group flex items-center gap-3 rounded-xl px-4 py-3"
+                            className="glass-card card-lift group flex items-center gap-3 rounded-2xl px-4 py-3"
                           >
                             <div className="min-w-0 flex-1">
                               <p className="truncate font-reading text-[15px] font-medium">
